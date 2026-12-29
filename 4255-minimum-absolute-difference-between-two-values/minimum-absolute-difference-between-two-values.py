@@ -9,9 +9,9 @@ class Solution:
                 if num_j != 2:
                     continue
 
-                if not mad:
+                if mad == None:
                     mad = abs(i - j)
                 else:
                     mad = min(mad, abs(i - j))
         
-        return mad or -1
+        return mad if mad != None else -1
