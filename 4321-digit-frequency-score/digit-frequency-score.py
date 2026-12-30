@@ -1,7 +1,9 @@
-from collections import Counter
-
 class Solution:
     def digitFrequencyScore(self, n: int) -> int:
-        counts = Counter(int(d) for d in str(n))
+        score = 0
 
-        return sum(k * v for k, v in counts.items())
+        while n > 0:
+            score += n % 10
+            n //= 10
+        
+        return score
