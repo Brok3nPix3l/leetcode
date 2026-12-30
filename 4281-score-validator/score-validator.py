@@ -3,14 +3,14 @@ class Solution:
         score = counter = 0
         
         for event in events:
-            if counter >= 10:
-                break
 
             match event:
                 case '0' | '1' | '2' | '3' | '4' | '5' | '6':
                     score += int(event)
                 case 'W':
                     counter += 1
+                    if counter >= 10:
+                        break
                 case 'WD' | 'NB':
                     score += 1
         
